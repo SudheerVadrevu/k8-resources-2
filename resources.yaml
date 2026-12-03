@@ -7,9 +7,15 @@ spec:
   - name: imagenamenginx
     image: nginx
     resources:
-      requests:
+      requests: # idhi soft request ani antamu
         memory: "64Mi"
         cpu: "250m"
-      limits:
+      limits: # deni hard request ani antamu
         memory: "128Mi"
         cpu: "500m"
+
+# 1 cpu = ? millicores. 1 core = 1024 milli cores. Illa mana laptop lo one cpu ki 3 to 4 cores 
+# anevi vuntaye
+# Here memory means RAM
+# yeppudu kooda soft limits hard limits ki equal ga ayina vundali or range below ayina vundali 
+# Lekapothey pod anedhi work avadhu
