@@ -1,0 +1,25 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: configkimapra
+spec:
+  containers:
+  - name: connfigkicontainer
+    image: nginx
+    env:
+    - name: secunderabadtorjy
+      valueFrom:
+        configMapKeyRef:
+          name: configkimapra          
+          key: kkdtosc
+    - name: sudheer
+      valueFrom:
+        configMapKeyRef:
+          name: configkimapra          
+          key: sudheer
+    - name: vineela
+      valueFrom:
+        configMapKeyRef:
+          name: configkimapra
+          key: vineela
+        
