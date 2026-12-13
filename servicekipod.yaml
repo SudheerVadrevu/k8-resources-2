@@ -1,0 +1,12 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: servicekipod
+  labels:
+    sudheer: "he is goodboy"
+    vineela: "she is a bad girl"
+    nizam: "this place is not a good place"
+spec:
+  contatiners:
+  - name: testing
+    image: nginx
