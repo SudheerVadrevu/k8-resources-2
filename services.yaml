@@ -4,9 +4,9 @@ metadata:
   name: servicera
 spec:
   selector:
-    sudheer: "he is goodboy"
-    vineela: "she is a bad girl"
-    nizam: "this place is not a good place"
+    sudheer: goodboy
+    vineela: badgirl
+    nizam: goodplace
   ports:
     - protocol: TCP
       port: 80 # idhi mana service port
