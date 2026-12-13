@@ -7,6 +7,6 @@ metadata:
     vineela: badgirl
     nizam: goodplace
 spec:
-  contatiners:
+  containers:
   - name: testing
     image: nginx
