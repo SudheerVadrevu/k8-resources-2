@@ -3,6 +3,7 @@ kind: Service
 metadata:
   name: servicera
 spec:
+  type: NodePort
   selector:
     sudheer: goodboy
     vineela: badgirl
