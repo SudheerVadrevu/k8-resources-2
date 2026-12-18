@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: servicera
+spec:
+  selector:
+    sudheer: goodboy
+    vineela: badgirl
+    nizam: goodplace
+  ports:
+    - protocol: TCP
+      port: 80 # idhi mana service port
+      targetPort: 80 # idhi container port 80(hostport): 80 (containerport)
+      nodePort: 30007
+

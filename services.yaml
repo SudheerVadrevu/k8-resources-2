@@ -12,6 +12,6 @@ spec:
       port: 80 # idhi mana service port
       targetPort: 80 # idhi container port 80(hostport): 80 (containerport)
   
-  # Ikkada manam type emi ivakapothey adhe service type ane
+  # Ikkada manam type emi ivakapothey adhe clusterIp anitype ane
 
  # service port different vundachu target port different vundavachu
