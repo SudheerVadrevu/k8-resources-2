@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata: # replica name
+  name: sudheer
+  labels:  #replica lo use chese labels
+    sudheer: sahoo
+    vineela: kalki
+    pranavi: waste
+
+spec:
+  replica: 3
+  selector:
+    matchLabels: # above emi ichamo adhe ivali denikhanna above vundachu kane below vundakoodadu
+      sudheer: sahoo
+      vineela: kalki
+      pranavi: waste
+  template: # ikkada nunchi pod start avuthundhi
+    metadata:
+      labels: # mandatory ga  ivali above emi ichamo ave labels
+        sudheer: sahoo
+        vineela: kalki
+        pranavi: waste
+    spec:
+      containers:
+      - name: replicakicontainer
+        image: nginx
+
