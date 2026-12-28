@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sundar
+  labels:
+    sudheer: sadest
+    vineela: waste
+    janu: friend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      sudheer: sadest
+      vineela: waste
+      janu: friend
+  template:
+    metadata: 
+      labels:
+        sudheer: sadest
+        vineela: waste
+        janu: friend
+    spec:
+      containers:
+      - name: newdeployment
+        image: nginx
