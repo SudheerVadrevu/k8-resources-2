@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: zenvxi
+  labels:
+    project: mysql
+    component: expense
+    tier: expense
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: mysql
+      component: expense
+      tier: expense
+  template:
+    metadata: 
+      labels:
+        project: mysql
+        component: expense
+        tier: expense
+    spec:
+      containers:
+      - name: mysql
+        image: sudheer1995/newmysql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: zenvxi
+spec:
+  selector:
+    project: mysql
+    component: expense
+    tier: expense
+   
+  ports:
+    - protocol: TCP
+      port: 3306 
+      targetPort: 3306
