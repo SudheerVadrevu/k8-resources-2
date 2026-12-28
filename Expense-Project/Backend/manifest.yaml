@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: backend
+  namespace: zenvxi
+data:
+  DB_HOST: mysql # idhi oka service name
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: zenvxi
+  labels:
+    project: backend
+    component: expense
+    tier: expense
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: backend
+      component: expense
+      tier: expense
+  template:
+    metadata: 
+      labels:
+        project: backend
+        component: expense
+        tier: expense
+    spec:
+      containers:
+      - name: backend
+        image: sudheer1995/newbackend
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: zenvxi
+spec:
+  selector:
+    project: backend
+    component: expense
+    tier: expense
+   
+  ports:
+    - protocol: TCP
+      port: 8080 
+      targetPort: 8080
