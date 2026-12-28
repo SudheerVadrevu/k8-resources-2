@@ -148,5 +148,5 @@ spec:
    
   ports:
     - protocol: TCP
-      port: 80 
-      targetPort: 8090
+      port: 8090
+      targetPort: 8080
