@@ -32,6 +32,9 @@ spec:
       containers:
       - name: backend
         image: sudheer1995/newbackend
+        envFrom:
+        - configMapRef:
+            name: backend
 ---
 apiVersion: v1
 kind: Service
