@@ -12,19 +12,19 @@ spec:
     fsType: ext4
     volumeHandle: vol-06d1849ed6e148f59
 ---
-# apiVersion: v1
-# kind: PersistentVolumeClaim
-# metadata:
-#   name: lovely-claim
-# spec:
-#   storageClassName: "" 
-#   volumeName: mylovelyvolume
-#   accessModes:
-#     - ReadWriteOnce
-#   resources:
-#     requests:
-#       storage: 5Gi
-# ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lovely-claim
+spec:
+  storageClassName: "" 
+  volumeName: mylovelyvolume
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
 # apiVersion: v1
 # kind: Pod
 # metadata:
