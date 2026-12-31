@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mylovelyvolume
+spec:
+  accessModes:
+  - ReadWriteOnce # Andaru kakunda avaro okaru matrame ee volume ni access cheyadaniki
+  capacity:
+    storage: 100Gi
+  csi:
+    driver: ebs.csi.aws.com
+    fsType: ext4
+    volumeHandle: vol-06d1849ed6e148f59
+---
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: lovely-claim
+# spec:
+#   storageClassName: "" 
+#   volumeName: mylovelyvolume
+#   accessModes:
+#     - ReadWriteOnce
+#   resources:
+#     requests:
+#       storage: 5Gi
+# ---
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: lovelypod
+#   labels:
+#     sudheer: goodboy
+#     vineela: badgirl
+# spec:
+#   containers:
+#   - name: love
+#     image: nginx
+#     volumeMounts:
+#     - name: nameformount
+#       mountPath: /usr/share/nginx/html
+#   volumes:
+#   - name: nameformount
+#     persistentVolumeClaim:
+#       claimName: lovely-claim
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: volumekiservice
+# spec:
+#   type: LoadBalancer
+#   selector:
+#     sudheer: goodboy
+#     vineela: badgirl
+#   ports:
+#     - protocol: TCP
+#       port: 80 # idhi mana service port
+#       targetPort: 80 # idhi container port 80(hostport): 80 (containerport)
+
